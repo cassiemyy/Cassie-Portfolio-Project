@@ -1,7 +1,13 @@
 import java.util.Scanner;
 
+import components.rollforsandwich.RollForSandwich;
+import components.rollforsandwich.RollForSandwich1;
+
 /**
- * Builder class for RollForSandwich.
+ * Builder class for RollForSandwich. The user picks each component instead of
+ * rolling for it.
+ *
+ * @author Cassie Yuan
  */
 public final class RollForSandwichBuilder {
 
@@ -9,6 +15,28 @@ public final class RollForSandwichBuilder {
      * Private constructor.
      */
     private RollForSandwichBuilder() {
+    }
+
+    /**
+     * Asks the user for one component until they enter something.
+     *
+     * @param scanner
+     *            the scanner to read the choice from
+     * @param component
+     *            the name of the component to ask for
+     * @return the choice, or "" if there is no more input
+     */
+    private static String choose(Scanner scanner, String component) {
+        String choice = "";
+        System.out.println("Choose " + component + ": ");
+        while (choice.isEmpty() && scanner.hasNextLine()) {
+            choice = scanner.nextLine().trim();
+            if (choice.isEmpty()) {
+                System.out.println("Please enter something for " + component
+                        + ": ");
+            }
+        }
+        return choice;
     }
 
     /**
@@ -23,25 +51,11 @@ public final class RollForSandwichBuilder {
 
         System.out.println("Welcome to the Roll For Sandwich Builder!");
 
-        System.out.println("Choose bread: ");
-        String bread = scanner.nextLine();
-        sandwich.setBread(bread);
-
-        System.out.println("Choose protein: ");
-        String protein = scanner.nextLine();
-        sandwich.setProtein(protein);
-
-        System.out.println("Choose cheese: ");
-        String cheese = scanner.nextLine();
-        sandwich.setCheese(cheese);
-
-        System.out.println("Choose wild card ingredient: ");
-        String wildCard = scanner.nextLine();
-        sandwich.setWildCard(wildCard);
-
-        System.out.println("Choose sauce: ");
-        String sauce = scanner.nextLine();
-        sandwich.setSauce(sauce);
+        sandwich.setBread(choose(scanner, "bread"));
+        sandwich.setProtein(choose(scanner, "protein"));
+        sandwich.setCheese(choose(scanner, "cheese"));
+        sandwich.setWildCard(choose(scanner, "wild card ingredient"));
+        sandwich.setSauce(choose(scanner, "sauce"));
 
         System.out.println();
         System.out.println("Your final sandwich: ");

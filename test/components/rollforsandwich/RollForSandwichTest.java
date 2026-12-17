@@ -1,3 +1,5 @@
+package components.rollforsandwich;
+
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
@@ -112,6 +114,95 @@ public class RollForSandwichTest {
         assertFalse(sandwich.isComplete());
     }
 
+    /**
+     * Tests the fullSandwich method when some or all components are missing.
+     */
+    @Test
+    public void testFullSandwichIncomplete() {
+        RollForSandwich sandwich = this.createFromArgs();
+        assertEquals("Your sandwich has no bread, no protein, no cheese, "
+                + "nothing as a wild card, and no sauce.",
+                sandwich.fullSandwich());
+        sandwich.setProtein("Tuna");
+        assertEquals("Your sandwich has no bread, Tuna protein, no cheese, "
+                + "nothing as a wild card, and no sauce.",
+                sandwich.fullSandwich());
+    }
 
+    /**
+     * Tests that rateSandwich always gives a rating from 1 to 10 with the
+     * matching comment, and does not change the sandwich.
+     */
+    @Test
+    public void testRateSandwichComplete() {
+        final int ratings = 200;
+        RollForSandwich sandwich = this.createFromArgs();
+        sandwich.rollAll();
+        String before = sandwich.fullSandwich();
+        for (int i = 0; i < ratings; i++) {
+            String rating = sandwich.rateSandwich();
+            assertTrue(rating, rating.matches(
+                    "Rating: (([89]|10)/10: Perfect! So yummy and buss\\."
+                            + "|[67]/10: Pretty good\\.|[45]/10: Mid\\."
+                            + "|[123]/10: Not great\\.)"));
+        }
+        assertEquals(before, sandwich.fullSandwich());
+    }
+
+    /**
+     * Tests that toString matches fullSandwich.
+     */
+    @Test
+    public void testToString() {
+        RollForSandwich sandwich = this.createFromArgs();
+        sandwich.rollAll();
+        assertEquals(sandwich.fullSandwich(), sandwich.toString());
+    }
+
+    /**
+     * Tests equals and hashCode with matching sandwiches.
+     */
+    @Test
+    public void testEqualsTrue() {
+        RollForSandwich sandwich = this.createFromArgs();
+        RollForSandwich same = this.createFromArgs();
+        assertEquals(sandwich, same);
+        sandwich.setBread("Naan");
+        same.setBread("Naan");
+        assertEquals(sandwich, sandwich);
+        assertEquals(sandwich, same);
+        assertEquals(sandwich.hashCode(), same.hashCode());
+    }
+
+    /**
+     * Tests that a difference in any one component makes equals false.
+     */
+    @Test
+    public void testEqualsFalse() {
+        RollForSandwich empty = this.createFromArgs();
+
+        RollForSandwich bread = this.createFromArgs();
+        bread.setBread("Naan");
+        assertFalse(empty.equals(bread));
+
+        RollForSandwich protein = this.createFromArgs();
+        protein.setProtein("Tuna");
+        assertFalse(empty.equals(protein));
+
+        RollForSandwich cheese = this.createFromArgs();
+        cheese.setCheese("Brie");
+        assertFalse(empty.equals(cheese));
+
+        RollForSandwich wildCard = this.createFromArgs();
+        wildCard.setWildCard("Fries");
+        assertFalse(empty.equals(wildCard));
+
+        RollForSandwich sauce = this.createFromArgs();
+        sauce.setSauce("Mayo");
+        assertFalse(empty.equals(sauce));
+
+        assertFalse(empty.equals(null));
+        assertFalse(empty.equals(new Object()));
+    }
 
 }

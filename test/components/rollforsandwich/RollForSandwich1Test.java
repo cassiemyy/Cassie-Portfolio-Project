@@ -1,6 +1,10 @@
+package components.rollforsandwich;
+
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
+
+import java.util.Arrays;
 
 import org.junit.Test;
 
@@ -117,6 +121,83 @@ public class RollForSandwich1Test {
         assertEquals("", newSandwich.getCheese());
         assertEquals("", newSandwich.getWildCard());
         assertEquals("", newSandwich.getSauce());
+    }
+
+    /**
+     * Tests isComplete() when each component in turn is the missing one.
+     */
+    @Test
+    public void testIsCompleteEachMissing() {
+        RollForSandwich1 sandwich1 = new RollForSandwich1();
+        sandwich1.rollAll();
+
+        sandwich1.setBread("");
+        assertFalse(sandwich1.isComplete());
+        sandwich1.setBread("Naan");
+        sandwich1.setProtein("");
+        assertFalse(sandwich1.isComplete());
+        sandwich1.setProtein("Turkey");
+        sandwich1.setCheese("");
+        assertFalse(sandwich1.isComplete());
+        sandwich1.setCheese("Brie");
+        sandwich1.setWildCard("");
+        assertFalse(sandwich1.isComplete());
+        sandwich1.setWildCard("Pickles");
+        assertTrue(sandwich1.isComplete());
+    }
+
+    /**
+     * Tests rollCategory() with only one option, and that it does not change
+     * the sandwich.
+     */
+    @Test
+    public void testRollCategoryOneOption() {
+        RollForSandwich1 sandwich1 = new RollForSandwich1();
+        String[] options = { "Rye" };
+        assertEquals("Rye", sandwich1.rollCategory(options));
+        assertEquals(new RollForSandwich1(), sandwich1);
+    }
+
+    /**
+     * Tests that rollCategory() always picks one of the options.
+     */
+    @Test
+    public void testRollCategoryManyOptions() {
+        final int rolls = 100;
+        RollForSandwich1 sandwich1 = new RollForSandwich1();
+        String[] options = { "Rye", "Pita", "Bagel" };
+        for (int i = 0; i < rolls; i++) {
+            String choice = sandwich1.rollCategory(options);
+            assertTrue(Arrays.asList(options).contains(choice));
+        }
+    }
+
+    /**
+     * Tests that each setter replaces the old choice and changes nothing else.
+     */
+    @Test
+    public void testSetReplaces() {
+        RollForSandwich1 sandwich1 = new RollForSandwich1();
+        sandwich1.setBread("Naan");
+        sandwich1.setBread("Brioche");
+        assertEquals("Brioche", sandwich1.getBread());
+        assertEquals("", sandwich1.getProtein());
+        assertEquals("", sandwich1.getCheese());
+        assertEquals("", sandwich1.getWildCard());
+        assertEquals("", sandwich1.getSauce());
+    }
+
+    /**
+     * Tests that changing the source after transferFrom() does not change this.
+     */
+    @Test
+    public void testTransferFromIndependent() {
+        RollForSandwich1 sandwich1 = new RollForSandwich1();
+        RollForSandwich1 sandwich2 = new RollForSandwich1();
+        sandwich2.setBread("Naan");
+        sandwich1.transferFrom(sandwich2);
+        sandwich2.setBread("Brioche");
+        assertEquals("Naan", sandwich1.getBread());
     }
 
 }
