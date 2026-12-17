@@ -1,16 +1,17 @@
-# Doc Folder
+# Design Docs
 
-In general, the purpose of this folder is for storing documentation. For the
-purposes of the portfolio project, this folder also holds all of the steps
-to completing the project.
+Roll For Sandwich was built in six parts, each one adding a layer of the
+component. These docs record the design decisions made along the way.
 
-In short, there are 6 of these assignments in this folder. The first 5
-assignments are intended to be low-stakes assignments for getting feedback on
-your designs. The final assignment is where you will submit your completed
-component. The score breakdown for all 6 parts is as follows:
-
-| Assessment Type                      | Percentage of Grade |
-| ------------------------------------ | ------------------- |
-| Formative Assessments (5 @ 10% each) | 50%                 |
-| Summative Assessment                 | 50%                 |
-
+1. [Component Brainstorming](01-component-brainstorming/01-component-brainstorming.md):
+   three component ideas
+2. [Proof of Concept](02-component-proof-of-concept/02-component-proof-of-concept.md):
+   why RollForSandwich was chosen
+3. [Interfaces](03-component-interfaces/03-component-interfaces.md): the kernel
+   and enhanced interfaces
+4. [Abstract Class](04-component-abstract-class/04-component-abstract-class.md):
+   the secondary methods
+5. [Kernel Implementation](05-component-kernel-implementation/05-component-kernel-implementation.md):
+   the representation
+6. [Finishing Touches](06-component-finishing-touches/06-component-finishing-touches.md):
+   testing, use cases, and reflection

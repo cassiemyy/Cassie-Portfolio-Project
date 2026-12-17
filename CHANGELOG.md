@@ -19,6 +19,8 @@ incomplete sandwiches
 
 ### Updated
 
+- Trimmed the design docs down to my own work, without the course instructions
+- Fixed style warnings and added missing author tags in the code
 - Moved the component into the components.rollforsandwich package and the tests
 into the test folder
 - Renamed the proof of concept to RollForSandwichProofOfConcept so it does not

@@ -51,7 +51,7 @@ RollForSandwich1           (kernel implementation)
 - `src/RollForSandwichMain.java` and `src/RollForSandwichProofOfConcept.java`: the
   original proof of concept
 - `test/components/rollforsandwich`: the JUnit tests
-- `doc`: the write-up for each part of the project
+- [`doc`](doc/README.md): the design write-up for each part of the project
 
 ## Running It
 
