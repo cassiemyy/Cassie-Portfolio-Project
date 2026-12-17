@@ -7,11 +7,15 @@ import static org.junit.Assert.assertTrue;
 import org.junit.Test;
 
 /**
- * Tests for RollForSandwich class interface using RollForSandwich1 implementation.
+ * Tests for the RollForSandwich interface, using the RollForSandwich1
+ * implementation.
+ *
+ * @author Cassie Yuan
  */
 public class RollForSandwichTest {
     /**
      * Creates and returns a new RollForSandwich1 object.
+     *
      * @return new RollForSandwich1 object
      */
     private RollForSandwich createFromArgs() {

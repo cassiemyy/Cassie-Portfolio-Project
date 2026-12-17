@@ -52,7 +52,8 @@ public final class RollForSandwichDemo {
 
         System.out.println("Welcome to Roll For Sandwich!");
 
-        boolean rolling = saysYes(scanner, "Do you want to roll for a sandwich?");
+        boolean rolling = saysYes(scanner,
+                "Do you want to roll for a sandwich?");
         while (rolling) {
             sandwich.rollAll();
             System.out.println();
@@ -67,7 +68,8 @@ public final class RollForSandwichDemo {
             sandwich.eatsWhole();
             System.out.println("You ate the whole sandwich. Yum!");
         } else {
-            System.out.println("No sandwich today. Come back when you're hungry!");
+            System.out.println(
+                    "No sandwich today. Come back when you're hungry!");
         }
 
         scanner.close();

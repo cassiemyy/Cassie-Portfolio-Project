@@ -64,6 +64,7 @@ public abstract class RollForSandwichSecondary implements RollForSandwich {
      * Rolls all components by using the kernel's rollCategory and setters. Uses
      * kernel methods to mutate the component.
      */
+    // CHECKSTYLE: ALLOW THIS METHOD TO BE OVERRIDDEN
     @Override
     public void rollAll() {
         String b = this.rollCategory(BREAD_OPTIONS);
@@ -83,9 +84,10 @@ public abstract class RollForSandwichSecondary implements RollForSandwich {
     }
 
     /**
-     * Return a description built using kernel getters. Any component that is not
-     * selected is described as "no" or "nothing".
+     * Return a description built using kernel getters. Any component that
+     * is not selected is described as "no" or "nothing".
      */
+    // CHECKSTYLE: ALLOW THIS METHOD TO BE OVERRIDDEN
     @Override
     public String fullSandwich() {
         String b = choiceOr(this.getBread(), "no");
@@ -104,6 +106,7 @@ public abstract class RollForSandwichSecondary implements RollForSandwich {
      * Rate the sandwich randomly. Checks completeness using kernel's
      * isComplete().
      */
+    // CHECKSTYLE: ALLOW THIS METHOD TO BE OVERRIDDEN
     @Override
     public String rateSandwich() {
         if (!this.isComplete()) {
@@ -134,6 +137,7 @@ public abstract class RollForSandwichSecondary implements RollForSandwich {
     /**
      * toString implemented via fullSandwich().
      */
+    // CHECKSTYLE: ALLOW THIS METHOD TO BE OVERRIDDEN
     @Override
     public String toString() {
         return this.fullSandwich();
@@ -144,6 +148,7 @@ public abstract class RollForSandwichSecondary implements RollForSandwich {
      * RollForSandwich are equal iff all five categories are equal (including
      * unselected ones).
      */
+    // CHECKSTYLE: ALLOW THIS METHOD TO BE OVERRIDDEN
     @Override
     public boolean equals(Object obj) {
         if (this == obj) {
@@ -163,6 +168,7 @@ public abstract class RollForSandwichSecondary implements RollForSandwich {
     /**
      * HashCode implemented via kernel getters.
      */
+    // CHECKSTYLE: ALLOW THIS METHOD TO BE OVERRIDDEN
     @Override
     public int hashCode() {
         return Objects.hash(this.getBread(), this.getProtein(),

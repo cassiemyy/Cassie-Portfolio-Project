@@ -9,7 +9,9 @@ import java.util.Arrays;
 import org.junit.Test;
 
 /**
- * Tests for RollForSandwich1 class.
+ * Tests for the RollForSandwich1 class.
+ *
+ * @author Cassie Yuan
  */
 public class RollForSandwich1Test {
 

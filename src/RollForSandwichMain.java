@@ -4,7 +4,9 @@ import components.simplewriter.SimpleWriter;
 import components.simplewriter.SimpleWriter1L;
 
 /**
- * Test RollForSandwich.
+ * Runs the Part 2 proof of concept for RollForSandwich.
+ *
+ * @author Cassie Yuan
  */
 public final class RollForSandwichMain {
     /**
@@ -23,7 +25,8 @@ public final class RollForSandwichMain {
         SimpleReader in = new SimpleReader1L();
         SimpleWriter out = new SimpleWriter1L();
 
-        RollForSandwichProofOfConcept sandwich = new RollForSandwichProofOfConcept();
+        RollForSandwichProofOfConcept sandwich =
+                new RollForSandwichProofOfConcept();
 
         out.println("Building your sandwich now...");
         //test the roll all for the different sandwich components

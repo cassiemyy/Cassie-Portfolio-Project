@@ -1,9 +1,12 @@
 import java.util.Random;
 
 /**
- * RollForSandwichProofOfConcept randomly generates different components of a sandwich.
+ * RollForSandwichProofOfConcept randomly generates different components of a
+ * sandwich. This is the original Part 2 proof of concept.
+ *
+ * @author Cassie Yuan
  */
-public class RollForSandwichProofOfConcept {
+public final class RollForSandwichProofOfConcept {
     //Filling options
     /**
      * Types of bread.

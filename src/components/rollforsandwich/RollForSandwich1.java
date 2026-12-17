@@ -7,8 +7,9 @@ import java.util.Random;
  *
  * @author Cassie Yuan
  *
- * @convention bread, protein, cheese, wildCard, and sauce are not null. The empty
- *             string "" represents no selection for that component.
+ * @convention bread, protein, cheese, wildCard, and sauce are not null.
+ *             The empty string "" represents no selection for that
+ *             component.
  *
  * @correspondence <pre>
  * this.bread = bread, this.protein = protein, this.cheese = cheese,
@@ -77,9 +78,9 @@ public class RollForSandwich1 extends RollForSandwichSecondary {
      */
 
     @Override
-    public String rollCategory(String[] options) {
-        assert options != null
-                && options.length > 0 : "Violation of: options is not null and not empty";
+    public final String rollCategory(String[] options) {
+        assert options != null : "Violation of: options is not null";
+        assert options.length > 0 : "Violation of: options is not empty";
         int index = this.rand.nextInt(options.length);
         return options[index];
     }
@@ -88,7 +89,7 @@ public class RollForSandwich1 extends RollForSandwichSecondary {
      * Clear the sandwich using the representation helper.
      */
     @Override
-    public void eatsWhole() {
+    public final void eatsWhole() {
         this.createNewRep();
     }
 
@@ -98,7 +99,7 @@ public class RollForSandwich1 extends RollForSandwichSecondary {
      * @return true iff all components are not empty
      */
     @Override
-    public boolean isComplete() {
+    public final boolean isComplete() {
         return !this.bread.equals("") && !this.protein.equals("")
                 && !this.cheese.equals("") && !this.wildCard.equals("")
                 && !this.sauce.equals("");
@@ -111,7 +112,7 @@ public class RollForSandwich1 extends RollForSandwichSecondary {
      *            the bread choice
      */
     @Override
-    public void setBread(String bread) {
+    public final void setBread(String bread) {
         assert bread != null : "Violation of: bread is not null";
         this.bread = bread;
     }
@@ -122,7 +123,7 @@ public class RollForSandwich1 extends RollForSandwichSecondary {
      * @return bread
      */
     @Override
-    public String getBread() {
+    public final String getBread() {
         return this.bread;
     }
 
@@ -133,7 +134,7 @@ public class RollForSandwich1 extends RollForSandwichSecondary {
      *            the protein choice
      */
     @Override
-    public void setProtein(String protein) {
+    public final void setProtein(String protein) {
         assert protein != null : "Violation of: protein is not null";
         this.protein = protein;
     }
@@ -144,7 +145,7 @@ public class RollForSandwich1 extends RollForSandwichSecondary {
      * @return protein
      */
     @Override
-    public String getProtein() {
+    public final String getProtein() {
         return this.protein;
     }
 
@@ -155,7 +156,7 @@ public class RollForSandwich1 extends RollForSandwichSecondary {
      *            the cheese choice
      */
     @Override
-    public void setCheese(String cheese) {
+    public final void setCheese(String cheese) {
         assert cheese != null : "Violation of: cheese is not null";
         this.cheese = cheese;
     }
@@ -166,7 +167,7 @@ public class RollForSandwich1 extends RollForSandwichSecondary {
      * @return cheese
      */
     @Override
-    public String getCheese() {
+    public final String getCheese() {
         return this.cheese;
     }
 
@@ -177,7 +178,7 @@ public class RollForSandwich1 extends RollForSandwichSecondary {
      *            the wild card choice
      */
     @Override
-    public void setWildCard(String wildCard) {
+    public final void setWildCard(String wildCard) {
         assert wildCard != null : "Violation of: wildCard is not null";
         this.wildCard = wildCard;
     }
@@ -188,7 +189,7 @@ public class RollForSandwich1 extends RollForSandwichSecondary {
      * @return wildCard
      */
     @Override
-    public String getWildCard() {
+    public final String getWildCard() {
         return this.wildCard;
     }
 
@@ -199,7 +200,7 @@ public class RollForSandwich1 extends RollForSandwichSecondary {
      *            the sauce choice
      */
     @Override
-    public void setSauce(String sauce) {
+    public final void setSauce(String sauce) {
         assert sauce != null : "Violation of: sauce is not null";
         this.sauce = sauce;
     }
@@ -210,7 +211,7 @@ public class RollForSandwich1 extends RollForSandwichSecondary {
      * @return sauce
      */
     @Override
-    public String getSauce() {
+    public final String getSauce() {
         return this.sauce;
     }
 
@@ -222,7 +223,7 @@ public class RollForSandwich1 extends RollForSandwichSecondary {
      * Clear the sandwich.
      */
     @Override
-    public void clear() {
+    public final void clear() {
         this.createNewRep();
     }
 
@@ -232,7 +233,7 @@ public class RollForSandwich1 extends RollForSandwichSecondary {
      * @return new RollForSandwich1
      */
     @Override
-    public RollForSandwich newInstance() {
+    public final RollForSandwich newInstance() {
         return new RollForSandwich1();
     }
 
@@ -243,7 +244,7 @@ public class RollForSandwich1 extends RollForSandwichSecondary {
      *            the sandwich to transfer from
      */
     @Override
-    public void transferFrom(RollForSandwich source) {
+    public final void transferFrom(RollForSandwich source) {
         assert source != null : "Violation of: source is not null";
         assert source != this : "Violation of: source is not this";
         assert source instanceof RollForSandwich1 : ""
